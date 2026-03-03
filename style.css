@@ -1,0 +1,704 @@
+/* =============================================
+   WealthTrack — Daily Expense Tracker
+   style.css — Professional Businessman Theme
+   Dark Gold + Deep Navy aesthetic
+   ============================================= */
+
+/* ---------- CSS VARIABLES ---------- */
+:root {
+  --bg-dark:      #0a0d14;
+  --bg-panel:     #111622;
+  --bg-card:      #161d2e;
+  --border:       #1e2a42;
+  --gold:         #c9a84c;
+  --gold-light:   #f0d080;
+  --gold-dim:     #7a5f25;
+  --income-color: #27c98f;
+  --expense-color:#e05c5c;
+  --text-primary: #eef1f8;
+  --text-muted:   #6b7a99;
+  --text-sub:     #9aa3bb;
+  --shadow:       0 8px 32px rgba(0,0,0,0.5);
+  --radius:       14px;
+  --radius-sm:    8px;
+  --font-head:    'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- BODY & BACKGROUND ---------- */
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle grid pattern background */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glow effect */
+.bg-glow {
+  position: fixed;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #0e1320 0%, transparent 100%);
+  padding: 0 2rem;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+}
+
+/* Logo group */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  font-size: 2rem;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(201,168,76,0.5);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { text-shadow: 0 0 18px rgba(201,168,76,0.5); }
+  50%      { text-shadow: 0 0 30px rgba(201,168,76,0.9); }
+}
+
+.logo-title {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
+.logo-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Live date display */
+.header-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+  position: relative;
+  z-index: 5;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---------- SUMMARY CARDS ---------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.8rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+}
+
+/* Colored left border accent */
+.card-balance { border-left: 3px solid var(--gold); }
+.card-income  { border-left: 3px solid var(--income-color); }
+.card-expense { border-left: 3px solid var(--expense-color); }
+
+/* Decorative glowing circle inside card */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+.card-balance::before { background: var(--gold); }
+.card-income::before  { background: var(--income-color); }
+.card-expense::before { background: var(--expense-color); }
+
+.card-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.card-amount {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: color 0.3s;
+}
+
+.card-balance  .card-amount { color: var(--gold-light); }
+.card-income   .card-amount { color: var(--income-color); }
+.card-expense  .card-amount { color: var(--expense-color); }
+
+.card-icon {
+  position: absolute;
+  bottom: 1rem; right: 1.2rem;
+  font-size: 2rem;
+  opacity: 0.15;
+}
+
+/* ---------- MID ROW (Form + Chart) ---------- */
+.mid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+/* ---------- PANELS ---------- */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.panel-title {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- FORM FIELDS ---------- */
+.field {
+  margin-bottom: 1.2rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-sub);
+  margin-bottom: 0.5rem;
+}
+
+.field input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+}
+
+.field input::placeholder { color: var(--text-muted); }
+
+/* ---------- TYPE TOGGLE ---------- */
+.toggle-group {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+
+/* Active income button */
+#btnIncome.active {
+  background: rgba(39,201,143,0.15);
+  border-color: var(--income-color);
+  color: var(--income-color);
+}
+
+/* Active expense button */
+#btnExpense.active {
+  background: rgba(224,92,92,0.15);
+  border-color: var(--expense-color);
+  color: var(--expense-color);
+}
+
+/* ---------- ADD BUTTON ---------- */
+.add-btn {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 0.4rem;
+  background: linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #0a0d14;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,168,76,0.45);
+}
+
+.add-btn:active { transform: translateY(0); }
+
+/* ---------- CHART ---------- */
+.chart-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 220px;
+}
+
+#barChart { display: block; }
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.income-dot  { background: var(--income-color); }
+.expense-dot { background: var(--expense-color); }
+
+/* ---------- TRANSACTION HISTORY ---------- */
+.history-panel { padding: 2rem; }
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.history-header .panel-title { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+
+/* Clear All button */
+.clear-btn {
+  background: transparent;
+  border: 1px solid var(--expense-color);
+  color: var(--expense-color);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.clear-btn:hover { background: rgba(224,92,92,0.12); }
+
+/* Empty state message */
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 2.5rem 0;
+  letter-spacing: 0.04em;
+}
+
+/* Individual transaction item */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  margin-bottom: 0.7rem;
+  animation: slideIn 0.3s ease;
+  transition: transform 0.2s;
+}
+
+.transaction-item:hover { transform: translateX(4px); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Left side: icon + text */
+.txn-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.txn-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.txn-icon.income  { background: rgba(39,201,143,0.12); color: var(--income-color); }
+.txn-icon.expense { background: rgba(224,92,92,0.12);  color: var(--expense-color); }
+
+.txn-desc {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.txn-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* Right side: amount + delete */
+.txn-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.txn-amount {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.txn-amount.income  { color: var(--income-color); }
+.txn-amount.expense { color: var(--expense-color); }
+
+/* Delete button */
+.delete-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 6px;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background: rgba(224,92,92,0.15);
+  border-color: var(--expense-color);
+  color: var(--expense-color);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--border);
+}
+
+/* =============================================
+   RESPONSIVE DESIGN — MOBILE FIRST
+   ============================================= */
+
+/* ---- TABLET (≤ 800px) ---- */
+@media (max-width: 800px) {
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* Balance card takes full width on tablet */
+  .card-balance {
+    grid-column: 1 / -1;
+  }
+  .mid-row {
+    grid-template-columns: 1fr;
+  }
+  .card-amount { font-size: 1.6rem; }
+}
+
+/* ---- MOBILE (≤ 600px) ---- */
+@media (max-width: 600px) {
+
+  /* Smooth scrolling on mobile */
+  html { scroll-behavior: smooth; }
+
+  /* Extra bottom padding so content isn't hidden behind bottom nav */
+  body { padding-bottom: 80px; }
+
+  /* ----- HEADER ----- */
+  .header { padding: 0 1rem; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); }
+  .header-inner { padding: 0.9rem 0; }
+  .logo-title   { font-size: 1.2rem; }
+  .logo-sub     { display: none; }  /* hide tagline on small screens */
+  .logo-icon    { font-size: 1.6rem; }
+
+  /* Hide date on very small screens — shown in bottom bar instead */
+  .header-date  { display: none; }
+
+  /* ----- CONTAINER ----- */
+  .container {
+    padding: 1.2rem 0.9rem 1.5rem;
+    gap: 1.2rem;
+  }
+
+  /* ----- SUMMARY CARDS: horizontal scroll strip ----- */
+  .summary-grid {
+    grid-template-columns: repeat(3, 80vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.9rem;
+    padding-bottom: 6px;
+    /* hide scrollbar but keep scroll */
+    scrollbar-width: none;
+  }
+  .summary-grid::-webkit-scrollbar { display: none; }
+
+  .card {
+    scroll-snap-align: start;
+    min-width: 72vw;
+    padding: 1.2rem 1.3rem;
+  }
+  /* Reset balance full-width on mobile since it's in scroll strip */
+  .card-balance { grid-column: auto; }
+
+  .card-amount  { font-size: 1.5rem; }
+  .card-label   { font-size: 0.68rem; }
+  .card-icon    { font-size: 1.6rem; }
+
+  /* ----- PANELS ----- */
+  .panel        { padding: 1.3rem 1rem; border-radius: 12px; }
+  .panel-title  { font-size: 1rem; margin-bottom: 1.1rem; }
+
+  /* ----- FORM ----- */
+  .field        { margin-bottom: 1rem; }
+  .field label  { font-size: 0.7rem; }
+
+  /* Larger touch target for inputs */
+  .field input  {
+    padding: 0.85rem 1rem;
+    font-size: 1rem;           /* prevents iOS zoom on focus */
+    border-radius: 10px;
+  }
+
+  /* Toggle buttons — bigger tap area */
+  .toggle-btn {
+    padding: 0.85rem 0.5rem;
+    font-size: 0.88rem;
+    border-radius: 10px;
+  }
+
+  /* Add button — full fat on mobile */
+  .add-btn {
+    padding: 1rem;
+    font-size: 1.05rem;
+    border-radius: 10px;
+  }
+
+  /* ----- CHART — make it full width ----- */
+  .chart-wrap { height: 180px; }
+  #barChart   { width: 100% !important; }
+
+  /* ----- TRANSACTION LIST ----- */
+  .history-panel  { padding: 1.3rem 1rem; }
+  .history-header { margin-bottom: 1rem; }
+
+  .transaction-item {
+    padding: 0.85rem 0.85rem;
+    border-radius: 10px;
+    /* Remove horizontal hover shift on touch */
+    transition: none;
+  }
+  .transaction-item:active {
+    background: rgba(255,255,255,0.04);
+  }
+
+  .txn-icon   { width: 34px; height: 34px; font-size: 0.9rem; }
+  .txn-desc   { font-size: 0.85rem; }
+  .txn-date   { font-size: 0.68rem; }
+  .txn-amount { font-size: 0.95rem; }
+  .txn-right  { gap: 0.7rem; }
+
+  /* Larger delete button for thumb tapping */
+  .delete-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+
+  /* ----- FOOTER ----- */
+  .footer { font-size: 0.68rem; padding: 1rem; }
+
+  /* ----- MOBILE BOTTOM NAV BAR ----- */
+  .mobile-nav {
+    display: flex !important;
+  }
+}
+
+/* ---- VERY SMALL (≤ 360px) ---- */
+@media (max-width: 360px) {
+  .summary-grid { grid-template-columns: repeat(3, 88vw); }
+  .card         { min-width: 82vw; }
+  .container    { padding: 1rem 0.7rem; }
+  .panel        { padding: 1rem 0.85rem; }
+}
+
+/* =============================================
+   MOBILE BOTTOM NAVIGATION BAR
+   (hidden on desktop, shown on mobile)
+   ============================================= */
+
+.mobile-nav {
+  display: none; /* hidden by default — shown via media query above */
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 64px;
+  background: rgba(17, 22, 34, 0.97);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 200;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 1rem;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  transition: color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn .nav-icon { font-size: 1.3rem; }
+
+.nav-btn.active,
+.nav-btn:active {
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+
+/* =============================================
+   SCROLL INDICATOR DOTS for card strip (mobile)
+   ============================================= */
+.scroll-hint {
+  display: none;
+  justify-content: center;
+  gap: 5px;
+  margin-top: -0.5rem;
+}
+@media (max-width: 600px) {
+  .scroll-hint { display: flex; }
+}
+.scroll-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.2s;
+}
+.scroll-dot.active { background: var(--gold); }
